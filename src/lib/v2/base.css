@@ -413,11 +413,11 @@ textarea {
 @media (pointer: fine) {
 	/* components use var(--hot) wherever they ask for a pointer */
 	:root {
-		--hot: url('/images/v2/cursor/sword-hot.svg') 2 2, pointer;
+		--hot: url('/images/v2/cursor/jian-hot.svg') 2 2, pointer;
 	}
 
 	html {
-		cursor: url('/images/v2/cursor/sword.svg') 1 1, auto;
+		cursor: url('/images/v2/cursor/jian.svg') 1 1, auto;
 	}
 
 	a,
