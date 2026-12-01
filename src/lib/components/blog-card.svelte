@@ -34,7 +34,7 @@
 	rootMargin="0px 0px -10% 0px"
 >
 	<a
-		href={`/blog/${blog.slug}`}
+		href={`/v1/blog/${blog.slug}`}
 		class="group border-border/60 bg-card-foreground backdrop-blur-[5px] hover:border-primary/70 relative flex h-full overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1
 		{isHero ? 'flex-col md:grid md:grid-cols-2 md:items-stretch' : 'flex-col'}"
 	>

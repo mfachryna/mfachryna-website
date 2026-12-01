@@ -11,6 +11,43 @@
 			type="font/woff2"
 			crossorigin="anonymous"
 		/>
+		<meta name="robots" content="noai, noimageai" />
+		<style>
+			/* artwork: no dragging out, no long-press save sheet on iOS */
+			img,
+			video,
+			picture {
+				-webkit-user-drag: none;
+				user-select: none;
+				-webkit-touch-callout: none;
+			}
+		</style>
+		<script>
+			/*
+			  Artwork stays on the page: no dragging an image or video out, and
+			  no right-click menu on them (so no "Save image as…"). Text, links
+			  and the rest of the page keep their normal menus.
+			*/
+			(function () {
+				var art = 'img, video, picture, svg image';
+				document.addEventListener('dragstart', function (e) {
+					if (e.target instanceof Element && e.target.closest(art)) e.preventDefault();
+				});
+				document.addEventListener('contextmenu', function (e) {
+					var el = e.target instanceof Element ? e.target : null;
+					if (!el) return;
+					// right on the artwork: no menu
+					if (el.closest(art)) return e.preventDefault();
+					// a link keeps its menu ("Open in new tab" on cards)
+					if (el.closest('a, button, input, textarea, select, [contenteditable]')) return;
+					// artwork under an overlay (captions, screentone): no menu
+					var under = document.elementsFromPoint(e.clientX, e.clientY);
+					for (var i = 0; i < under.length; i++) {
+						if (under[i].matches(art)) return e.preventDefault();
+					}
+				});
+			})();
+		</script>
 		<script>
 			/*
 			  Scroll-intro animations start their elements at opacity:0 and rely on

@@ -1,4 +1,56 @@
+# Search engines and AI search (results that link back here) are welcome.
 User-agent: *
 Allow: /
+
+# AI training crawlers, scrapers, and assistants that fetch a page on
+# someone's command (for example "clone this site"): please stay out.
+# This is a request; the firewall enforces it for bots that ignore it.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+User-agent: Omgilibot
+User-agent: Omgili
+User-agent: Timpibot
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: Kangaroo Bot
+User-agent: Webzio-Extended
+User-agent: Scrapy
+User-agent: SemrushBot-OCOB
+User-agent: QualifiedBot
+User-agent: VelenPublicWebCrawler
+User-agent: iaskspider/2.0
+User-agent: Brightbot 1.0
+User-agent: Crawlspace
+User-agent: Factset_spyderbot
+User-agent: FirecrawlAgent
+User-agent: Sidetrade indexer bot
+User-agent: DeepSeekBot
+User-agent: Novellum
+User-agent: wpbot
+User-agent: Echobot Bot
+User-agent: ICC-Crawler
+Disallow: /
 
 Sitemap: https://mfachryna.my.id/sitemap.xml

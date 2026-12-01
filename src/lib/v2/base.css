@@ -1,0 +1,437 @@
+/*
+  Volume 02: the site as a murim manhwa.
+
+  The artwork carries the look. This stylesheet stays out of its way:
+  three colours (ink, paper, one cyan), one display face, hard edges,
+  no glows, no gradients over the art, no blur. Motion is clip-path,
+  transform and opacity only.
+
+  Self-contained on purpose: /v1 has its own stylesheet and links between
+  the two versions force a full page load.
+*/
+
+@import '@fontsource/reggae-one/latin-400.css';
+@import '@fontsource/shippori-mincho/latin-400.css';
+@import '@fontsource/shippori-mincho/latin-700.css';
+@import '@fontsource/bangers/latin-400.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+/* just the one CJK glyph the site draws in the display face: 完 ("the end") */
+@font-face {
+	font-family: 'Reggae One';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/reggae-one-kan.woff2') format('woff2');
+	unicode-range: U+5B8C;
+}
+
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+
+:root {
+	--ink: #0a0a0c;
+	--ink-2: #17171b;
+	--paper: #f1ece2;
+	--paper-2: #e4ddcf;
+	--cyan: #19e3ff;
+	/* cyan is unreadable as text on paper; this darker one passes AA */
+	--cyan-ink: #006b7d;
+	--muted-on-ink: #a7a49d;
+	--muted-on-paper: #55524c;
+
+	/* three voices, like a printed manhwa */
+	--font-display: 'Reggae One', 'Hiragino Sans', sans-serif; /* chapter titles: brush-cut */
+	--font-tale: 'Shippori Mincho', 'Iowan Old Style', Georgia, serif; /* narration */
+	--font-bubble: 'Bangers', 'Comic Sans MS', sans-serif; /* speech */
+	--font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+	--page: min(1280px, 100% - 2 * clamp(16px, 4vw, 56px));
+	--gutter: clamp(12px, 1.6vw, 20px);
+	--line: 3px;
+	--nav-h: 64px;
+	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	overflow-x: clip;
+	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--nav-h) + 8px);
+	background: var(--ink);
+}
+
+body {
+	margin: 0;
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+img,
+video {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+}
+
+button,
+input,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+::selection {
+	background: var(--cyan);
+	color: var(--ink);
+}
+
+:focus-visible {
+	outline: 3px solid var(--cyan);
+	outline-offset: 3px;
+}
+
+.paper :focus-visible {
+	outline-color: var(--cyan-ink);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.skip-link {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 200;
+	padding: 10px 16px;
+	background: var(--cyan);
+	color: var(--ink);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	transform: translateY(-200%);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+/* ---------- surfaces ---------- */
+
+.wrap {
+	width: var(--page);
+	margin-inline: auto;
+}
+
+.paper {
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.ink {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+/* A comic frame: hard border, no rounding, no shadow tricks. */
+.frame {
+	position: relative;
+	border: var(--line) solid var(--ink);
+	overflow: hidden;
+	background: var(--ink);
+}
+
+.ink .frame {
+	border-color: var(--paper);
+}
+
+.frame img,
+.frame video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ---------- type ---------- */
+
+.display {
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1.02;
+	letter-spacing: 0;
+	text-wrap: balance;
+}
+
+.mono {
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* Narration box: the rectangle a manhwa uses for the storyteller's voice. */
+.caption {
+	display: inline-block;
+	padding: 6px 12px;
+	background: var(--paper);
+	color: var(--ink);
+	border: 2px solid var(--ink);
+	font-family: var(--font-tale);
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.45;
+}
+
+.ink .caption {
+	background: var(--ink);
+	color: var(--paper);
+	border-color: var(--paper);
+}
+
+.chip {
+	/* an ink stamp: hard square border, brush lettering, slightly askew */
+	display: inline-block;
+	padding: 3px 9px 2px;
+	border: 2px solid currentColor;
+	border-radius: 3px;
+	font-family: var(--font-display);
+	font-size: 13px;
+	line-height: 1.3;
+	white-space: nowrap;
+	rotate: -1.5deg;
+}
+
+.chip:nth-child(even) {
+	rotate: 1.2deg;
+}
+
+/* ---------- section head ---------- */
+
+.head {
+	display: grid;
+	gap: 12px;
+	margin-bottom: clamp(28px, 4.5vw, 56px);
+	/* headings size to their own column, not the window, so a long word
+	   like PROFESSIONAL never spills out of a two-column layout */
+	container-type: inline-size;
+}
+
+.head .kicker {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--cyan);
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	text-transform: none;
+}
+
+.paper .head .kicker {
+	color: var(--cyan-ink);
+}
+
+.head .kicker::before {
+	/* a small square seal */
+	content: '';
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	background:
+		linear-gradient(currentColor 0 0) center / 6px 6px no-repeat;
+	rotate: 45deg;
+}
+
+.head h2 {
+	font-size: clamp(34px, 8.5cqi, 96px);
+	overflow-wrap: break-word;
+}
+
+.head .sub {
+	max-width: 54ch;
+	font-size: clamp(16px, 1.4vw, 19px);
+	color: var(--muted-on-ink);
+}
+
+.paper .head .sub {
+	color: var(--muted-on-paper);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 12px 22px;
+	border: var(--line) solid var(--cyan);
+	background: var(--cyan);
+	color: var(--ink);
+	font-family: var(--font-display);
+	font-size: 17px;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	cursor: var(--hot, pointer);
+	transition:
+		background-color 0.15s,
+		color 0.15s,
+		transform 0.15s var(--ease);
+}
+
+.btn:hover {
+	background: transparent;
+	color: var(--cyan);
+}
+
+.btn:active {
+	transform: translateY(2px);
+}
+
+.btn--line {
+	background: transparent;
+	color: var(--paper);
+	border-color: var(--paper);
+}
+
+.btn--line:hover {
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.paper .btn--line {
+	color: var(--ink);
+	border-color: var(--ink);
+}
+
+.paper .btn--line:hover {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.paper .btn {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--paper);
+}
+
+.paper .btn:hover {
+	background: transparent;
+	color: var(--ink);
+}
+
+/* ---------- reveal on scroll ----------
+   Hidden states live under `.js` (set in app.html before first paint), so
+   without scripting everything simply renders. Clip-path only: it costs
+   the browser almost nothing and reads as a panel being cut open. */
+
+.js [data-reveal] {
+	transition:
+		clip-path 0.9s var(--ease),
+		opacity 0.6s var(--ease),
+		transform 0.8s var(--ease);
+	transition-delay: var(--delay, 0ms);
+}
+
+.js [data-reveal='cut'] {
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.js [data-reveal='cut']:not(.is-in) {
+	clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+.js [data-reveal='rise']:not(.is-in) {
+	opacity: 0;
+	transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.js [data-reveal],
+	.js [data-reveal]:not(.is-in) {
+		clip-path: none;
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+/* The cursor is a katana (mouse and trackpad only; touch is untouched).
+   It glows cyan over anything you can click; text fields keep the text
+   caret so typing still feels right. */
+@media (pointer: fine) {
+	/* components use var(--hot) wherever they ask for a pointer */
+	:root {
+		--hot: url('/images/v2/cursor/sword-hot.svg') 2 2, pointer;
+	}
+
+	html {
+		cursor: url('/images/v2/cursor/sword.svg') 1 1, auto;
+	}
+
+	a,
+	button,
+	[role='button'],
+	summary,
+	label,
+	select {
+		cursor: var(--hot);
+	}
+
+	input,
+	textarea,
+	[contenteditable] {
+		cursor: text;
+	}
+}

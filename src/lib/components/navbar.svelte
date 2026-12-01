@@ -12,11 +12,11 @@
 	let pathName = $derived($page.url.pathname);
 
 	let navLinks = $derived([
-		{ name: $t('nav.about'), href: '/#about' },
-		{ name: $t('nav.experiences'), href: '/#experiences' },
-		{ name: $t('nav.works'), href: '/#work' },
-		{ name: $t('nav.blogs'), href: '/#blogs' },
-		{ name: $t('nav.contacts'), href: '/#contacts' }
+		{ name: $t('nav.about'), href: '/v1#about' },
+		{ name: $t('nav.experiences'), href: '/v1#experiences' },
+		{ name: $t('nav.works'), href: '/v1#work' },
+		{ name: $t('nav.blogs'), href: '/v1#blogs' },
+		{ name: $t('nav.contacts'), href: '/v1#contacts' }
 	]);
 
 	const socialMedia = [
@@ -106,24 +106,24 @@
 			handleNavClick();
 		}
 
-		if (href === '/' || href === '/#hero') {
-			if ($page.url.pathname === '/') {
+		if (href === '/v1' || href === '/v1#hero') {
+			if ($page.url.pathname === '/v1') {
 				window.scrollTo({
 					top: 0,
 					behavior: 'smooth'
 				});
 				if (browser) {
-					history.pushState(null, '', '/');
+					history.pushState(null, '', '/v1');
 				}
 			} else {
-				goto('/');
+				goto('/v1');
 			}
 			return;
 		}
 
-		if (href.startsWith('/#')) {
-			if ($page.url.pathname === '/') {
-				smoothScrollTo(href.substring(1));
+		if (href.startsWith('/v1#')) {
+			if ($page.url.pathname === '/v1') {
+				smoothScrollTo(href.substring(3));
 				if (browser) {
 					history.pushState(null, '', href);
 				}
@@ -157,9 +157,9 @@
 		"
 	>
 		<a
-			href="/"
+			href="/v1"
 			class="group flex items-center space-x-2 text-xl font-bold transition-all duration-300 hover:scale-105"
-			onclick={(e) => handleNavigation(e, '/')}
+			onclick={(e) => handleNavigation(e, '/v1')}
 		>
 			<div class="flex items-center space-x-2">
 				{#if isScrolled}
