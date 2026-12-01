@@ -367,12 +367,10 @@
 
 		.b1 :global(.panel) {
 			aspect-ratio: 3 / 4;
-			clip-path: polygon(0 0, 100% 0, 100% 100%, 0 97%);
 		}
 
 		.b3 :global(.panel) {
 			aspect-ratio: 3 / 4;
-			clip-path: polygon(0 3%, 100% 0, 100% 100%, 0 100%);
 		}
 
 		.b1 .narr,
@@ -385,7 +383,6 @@
 		/* the wide panel: a cinematic frame, words over its lower corner */
 		.b2 :global(.panel) {
 			aspect-ratio: 21 / 9;
-			clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%);
 		}
 
 		.b2 .narr {

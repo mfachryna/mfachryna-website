@@ -371,11 +371,10 @@
 			aspect-ratio: auto;
 			height: 100%;
 			min-height: 0;
-			clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
 		}
 
 		.info {
-			margin-top: -18px;
+			margin-top: 0;
 			position: relative;
 			max-height: calc(var(--h) * 0.7);
 			overflow: auto;
