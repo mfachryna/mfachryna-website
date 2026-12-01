@@ -13,11 +13,11 @@
 <section id="work" class="paper sec" aria-labelledby="work-title">
 
 	<div class="wrap">
-		<header class="head intro">
-			<!-- the cut before this section ends on the chapter card that already
-			     shows this title: keep it for screen readers only -->
-			<h2 id="work-title" class="sr-only">{$t('story.chapter').replace('{n}', '4')} · {$t('work.title')}</h2>
-			<p class="sub">{$t('work.subtitle')}</p>
+		<!-- the title and its line are on the chapter card that ends the cut
+		     just above; kept here for screen readers and the nav only -->
+		<header class="sr-only">
+			<h2 id="work-title">{$t('story.chapter').replace('{n}', '4')} · {$t('work.title')}</h2>
+			<p>{$t('work.subtitle')}</p>
 		</header>
 
 		<DataSection endpoint="/api/projects?limit=12" pick="projects" reserve="160svh" empty={$t('work.noProjects')} demo={demoProjects as unknown as ProjectWithTags[]}>
@@ -80,20 +80,9 @@
 </section>
 
 <style>
-	/* only the subtitle shows here (the title is on the chapter card just
-	   above): a short caption line, not a full header block */
-	.sec:has(.intro) {
-		padding-top: clamp(20px, 2.4vw, 32px);
-	}
-
-	.intro {
-		margin-bottom: clamp(16px, 2vw, 24px);
-	}
-
-	.intro :global(.sub) {
-		font-family: var(--font-tale);
-		font-size: clamp(18px, 1.6vw, 22px);
-		color: var(--ink);
+	/* no header block here: the cut runs straight into the hall */
+	.sec {
+		padding-top: 0;
 	}
 
 	.sec {
