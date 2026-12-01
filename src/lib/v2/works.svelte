@@ -13,9 +13,10 @@
 <section id="work" class="paper sec" aria-labelledby="work-title">
 
 	<div class="wrap">
-		<header class="head">
-			<p class="kicker mono">{$t('story.chapter').replace('{n}', '4')} · {$t('work.badge')}</p>
-			<h2 id="work-title" class="display">{$t('work.title')}</h2>
+		<header class="head intro">
+			<!-- the cut before this section ends on the chapter card that already
+			     shows this title: keep it for screen readers only -->
+			<h2 id="work-title" class="sr-only">{$t('story.chapter').replace('{n}', '4')} · {$t('work.title')}</h2>
 			<p class="sub">{$t('work.subtitle')}</p>
 		</header>
 
@@ -79,6 +80,22 @@
 </section>
 
 <style>
+	/* only the subtitle shows here (the title is on the chapter card just
+	   above): a short caption line, not a full header block */
+	.sec:has(.intro) {
+		padding-top: clamp(20px, 2.4vw, 32px);
+	}
+
+	.intro {
+		margin-bottom: clamp(16px, 2vw, 24px);
+	}
+
+	.intro :global(.sub) {
+		font-family: var(--font-tale);
+		font-size: clamp(18px, 1.6vw, 22px);
+		color: var(--ink);
+	}
+
 	.sec {
 		padding: 0;
 	}
