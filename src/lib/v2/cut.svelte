@@ -52,7 +52,7 @@
 
 		<p class="caption narr a">{$t('story.cutA')}</p>
 		<p class="caption narr b">{$t('story.cutB')}</p>
-		<p class="card display"><span class="ch">{chapter}</span>{$t('work.title')}</p>
+		<p class="card display"><span class="ch">{chapter}</span>{$t('work.title')}<span class="lede">{$t('work.subtitle')}</span></p>
 	</div>
 </div>
 
@@ -114,6 +114,15 @@
 		margin-inline: clamp(16px, 4vw, 56px);
 		color: var(--paper);
 		font-size: clamp(36px, 6vw, 84px);
+	}
+
+	.lede {
+		display: block;
+		margin-top: 8px;
+		font-family: var(--font-tale);
+		font-size: clamp(14px, 1.15vw, 17px);
+		line-height: 1.5;
+		color: var(--muted-on-ink);
 	}
 
 	.ch {
@@ -335,6 +344,8 @@
 
 			.card {
 				right: clamp(16px, 4vw, 56px);
+				/* clear of the fixed ✉ button */
+				bottom: 96px;
 				font-size: 34px;
 			}
 
