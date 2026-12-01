@@ -8,6 +8,7 @@
 	import { localizeProject } from '$lib/i18n/content';
 	import Pager from '$lib/v2/pager.svelte';
 	import { reveal } from '$lib/v2/motion';
+	import { coverFor, useCover, checkCover } from '$lib/v2/covers';
 
 	let { data } = $props();
 
@@ -41,8 +42,8 @@
 						<a class="scroll" href="/projects/{p.id}">
 							<span class="paper">
 								<span class="blank display" aria-hidden="true">{p.title.charAt(0)}</span>
-								{#if p.thumbnailUrl || p.imageUrl}
-									<img class="shot" src={p.thumbnailUrl || p.imageUrl} alt="" loading="lazy" onerror={(e) => (e.currentTarget as HTMLImageElement).remove()} />
+								{#if true}
+									<img class="shot" src={p.thumbnailUrl || p.imageUrl || coverFor(p)} alt="" loading="lazy" onerror={(e) => useCover(e, coverFor(p))} onload={(e) => checkCover(e, coverFor(p))} />
 								{/if}
 								<span class="tone" aria-hidden="true"></span>
 							</span>
