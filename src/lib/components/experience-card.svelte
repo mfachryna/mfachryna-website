@@ -268,7 +268,7 @@
 						{/if}
 						<div class="mt-6 flex">
 							<a
-								href={`/experiences/${item.id}`}
+								href={`/v1/experiences/${item.id}`}
 								class="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-medium transition-colors"
 							>
 								{$t('experience.readFull')}

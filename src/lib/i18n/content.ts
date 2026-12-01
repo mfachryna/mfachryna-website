@@ -110,13 +110,37 @@ export function localizeProject<T extends Partial<Project>>(project: T, locale: 
 }
 
 /**
- * Detects the language of a blog post based on its tags.
+ * Returns a localized version of a Blog entity.
+ * Uses localizeText to parse JSON dictionaries or delimiter blocks.
  */
-export function getBlogLocale(blog: { tags?: Array<{ name: string } | string> }): {
+export function localizeBlog<T extends Partial<{ title: string; description: string; content: string; excerpt?: string | null; locale?: string | null }>>(blog: T, locale: Locale): T {
+	if (!blog) return blog;
+
+	return {
+		...blog,
+		title: blog.title ? localizeText(blog.title, locale) : '',
+		description: blog.description ? localizeText(blog.description, locale) : '',
+		content: blog.content ? localizeText(blog.content, locale) : (blog.content || ''),
+		excerpt: blog.excerpt ? localizeText(blog.excerpt, locale) : blog.excerpt
+	};
+}
+
+/**
+ * Detects the language of a blog post based on blog.locale field or its tags.
+ */
+export function getBlogLocale(blog: { locale?: string | null; tags?: Array<{ name: string } | string> }): {
 	code: Locale;
 	badge: string;
 	label: string;
 } | null {
+	if (blog.locale) {
+		const loc = blog.locale.toLowerCase();
+		if (loc === 'id') return { code: 'id', badge: '🇮🇩 ID', label: 'Bahasa Indonesia' };
+		if (loc === 'ja') return { code: 'ja', badge: '🇯🇵 JA', label: '日本語' };
+		if (loc === 'ar') return { code: 'ar', badge: '🇸🇦 AR', label: 'العربية' };
+		if (loc === 'en') return { code: 'en', badge: '🇬🇧 EN', label: 'English' };
+	}
+
 	if (!blog.tags || !blog.tags.length) return null;
 
 	const tagNames = blog.tags.map(t => (typeof t === 'string' ? t : t.name).toLowerCase());

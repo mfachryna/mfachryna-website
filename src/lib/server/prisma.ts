@@ -17,9 +17,28 @@ const globalForPrisma = global as unknown as {
 	prisma: PrismaClient;
 };
 
+/**
+ * The database is reached over the internet, so every remote connection is
+ * encrypted. The certificate is not verified by default, because the server
+ * still has a self-signed one. Once it has a real certificate, add
+ * `sslmode=verify-full` to DATABASE_URL: node-postgres lets the connection
+ * string override these options, so verification turns on with no code change.
+ * A local database needs no TLS.
+ */
+function tlsFor(url: string) {
+	try {
+		const host = new URL(url).hostname;
+		if (['localhost', '127.0.0.1', '::1', '[::1]'].includes(host)) return undefined;
+	} catch {
+		/* unparsable URL: still encrypt */
+	}
+	return { rejectUnauthorized: false };
+}
+
 function createClient() {
 	const adapter = new PrismaPg({
 		connectionString: DATABASE_URL,
+		ssl: tlsFor(DATABASE_URL),
 		max: dev ? 10 : 3,
 		connectionTimeoutMillis: 5000,
 		idleTimeoutMillis: 10000

@@ -66,11 +66,15 @@ model Blog {
   featured    Boolean   @default(false)
   readingTime Int?      @map("reading_time")
   views       Int       @default(0)
+  locale             String    @default("en")
+  translationGroupId String?   @map("translation_group_id")
   tags        Tag[]     @relation("BlogToTag")
   createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt   DateTime  @updatedAt @map("updated_at")
 
   @@index([published, publishedAt])
+  @@index([locale])
+  @@index([translationGroupId])
   @@map("blogs")
 }
 
@@ -127,4 +131,34 @@ model Session {
 
   @@index([userId])
   @@map("sessions")
+}
+
+model Setting {
+  id          Int      @id @default(autoincrement())
+  key         String   @unique
+  value       String   @db.Text
+  label       String
+  category    String   @default("general")
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt       @map("updated_at")
+
+  @@index([category])
+  @@map("settings")
+}
+
+model Language {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  name        String
+  nativeName  String   @map("native_name")
+  flag        String
+  direction   String   @default("ltr")
+  isEnabled   Boolean  @default(true)  @map("is_enabled")
+  isDefault   Boolean  @default(false) @map("is_default")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())  @map("created_at")
+  updatedAt   DateTime @updatedAt       @map("updated_at")
+
+  @@map("languages")
 }

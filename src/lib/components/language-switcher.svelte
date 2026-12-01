@@ -3,14 +3,23 @@
 	import { Globe, ChevronDown, Check, Languages } from '@lucide/svelte';
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
+	import { page } from '$app/stores';
 
 	let { variant = 'default' }: { variant?: 'default' | 'mobile' | 'rail' | 'compact' } = $props();
 
 	let isOpen = $state(false);
 	let containerRef: HTMLElement | null = $state(null);
 
+	let activeCodes = $derived(
+		$page.data?.activeLanguages?.map((l: { code: string }) => l.code) ?? AVAILABLE_LOCALES.map(l => l.code)
+	);
+
+	let visibleLocales = $derived(
+		AVAILABLE_LOCALES.filter((l) => activeCodes.includes(l.code))
+	);
+
 	let activeLocale = $derived(
-		AVAILABLE_LOCALES.find((l) => l.code === $currentLocale) ?? AVAILABLE_LOCALES[0]
+		visibleLocales.find((l) => l.code === $currentLocale) ?? visibleLocales[0] ?? AVAILABLE_LOCALES[0]
 	);
 
 	function toggleDropdown() {
@@ -88,7 +97,7 @@
 				<div class="h-px bg-border/40 my-1"></div>
 
 				<div class="space-y-0.5">
-					{#each AVAILABLE_LOCALES as loc}
+					{#each visibleLocales as loc}
 						<button
 							type="button"
 							onclick={() => selectLocale(loc.code)}
@@ -122,7 +131,7 @@
 			<span class="font-mono text-[10px] opacity-70">{$currentLocale.toUpperCase()}</span>
 		</div>
 		<div class="grid grid-cols-2 gap-1.5" dir="ltr">
-			{#each AVAILABLE_LOCALES as loc}
+			{#each visibleLocales as loc}
 				<button
 					type="button"
 					onclick={() => setLocale(loc.code)}
@@ -173,7 +182,7 @@
 				</div>
 				<div class="h-px bg-border/40 my-1"></div>
 				<div class="space-y-0.5">
-					{#each AVAILABLE_LOCALES as loc}
+					{#each visibleLocales as loc}
 						<button
 							type="button"
 							onclick={() => selectLocale(loc.code)}

@@ -79,6 +79,8 @@ export const translations = {
 			]
 		},
 		experience: {
+			seeMore: "See {n} more",
+			seeLess: "See less",
 			badge: 'MY JOURNEY',
 			title: 'Professional Experience',
 			subtitle: 'A timeline of my professional growth and the exciting projects I have contributed to.',
@@ -154,6 +156,35 @@ export const translations = {
 				projectType: 'Project type is required',
 				budget: 'Budget is required'
 			}
+		},
+		story: {
+			prevEp: "Back to the prologue",
+			nextEp: "Next episode",
+			nextEpSub: "Write it with me",
+			credits: "Story & Art",
+			letterHi: "Hi Fachry,",
+			letterLine: ["I’m", ", and I’m looking for", ". It’s a", " project, with a budget around", ". Reply to me at", "."],
+			letterMore: "One more thing:",
+			letterSent: "Sealed and sent.",
+			writeDirect: "Or write to me directly",
+			elsewhere: "Elsewhere",
+			tocChapters: "Chapters",
+			tocAlso: "Also",
+			backToStart: "Back to the first page",
+			prologue: 'Prologue',
+			chapter: 'Chapter {n}',
+			final: 'Final chapter',
+			epilogue: 'Epilogue',
+			techniques: 'Three techniques',
+			toBeContinued: 'To be continued...',
+			cutA: 'Every system has a weak point.',
+			cutB: 'He found it.',
+			endA: 'The climb never really ends.',
+			endB: 'The next chapter needs someone else.',
+			yourMove: 'Your move.',
+			proA: "This isn't a résumé.",
+			proB: "It's a story. It starts on a mountain.",
+			letter: "I read every letter."
 		},
 		footer: {
 			tagline: 'Designed & Built by Muhammad Fachry Noorchoolish Arif.',
@@ -233,6 +264,8 @@ export const translations = {
 			]
 		},
 		experience: {
+			seeMore: "Lihat {n} lagi",
+			seeLess: "Tutup",
 			badge: 'JEJAK KARIER',
 			title: 'Pengalaman Profesional',
 			subtitle: 'Linimasa perjalanan karier profesional dan berbagai proyek seru yang pernah saya kerjakan.',
@@ -308,6 +341,35 @@ export const translations = {
 				projectType: 'Tipe proyek wajib diisi',
 				budget: 'Budget wajib diisi'
 			}
+		},
+		story: {
+			prevEp: "Kembali ke prolog",
+			nextEp: "Episode berikutnya",
+			nextEpSub: "Tulis bersama saya",
+			credits: "Cerita & Gambar",
+			letterHi: "Halo Fachry,",
+			letterLine: ["Saya", ", dan saya sedang mencari", ". Ini proyek", ", dengan budget sekitar", ". Balas saya di", "."],
+			letterMore: "Satu hal lagi:",
+			letterSent: "Surat sudah disegel dan dikirim.",
+			writeDirect: "Atau tulis langsung ke saya",
+			elsewhere: "Di tempat lain",
+			tocChapters: "Daftar bab",
+			tocAlso: "Lainnya",
+			backToStart: "Kembali ke halaman pertama",
+			prologue: 'Prolog',
+			chapter: 'Bab {n}',
+			final: 'Bab terakhir',
+			epilogue: 'Epilog',
+			techniques: 'Tiga jurus',
+			toBeContinued: 'Bersambung...',
+			cutA: 'Setiap sistem punya titik lemah.',
+			cutB: 'Dia menemukannya.',
+			endA: 'Pendakian ini tak pernah benar-benar selesai.',
+			endB: 'Bab berikutnya butuh orang lain.',
+			yourMove: 'Giliranmu.',
+			proA: "Ini bukan sekadar CV.",
+			proB: "Ini sebuah cerita. Dimulai dari sebuah gunung.",
+			letter: "Aku membaca setiap surat."
 		},
 		footer: {
 			tagline: 'Dibuat dengan dedikasi oleh Muhammad Fachry Noorchoolish Arif.',
@@ -387,6 +449,8 @@ export const translations = {
 			]
 		},
 		experience: {
+			seeMore: "さらに{n}件",
+			seeLess: "閉じる",
 			badge: '職歴・経歴',
 			title: '職歴・経歴',
 			subtitle: 'エンジニアとしてのキャリアの歩みと、これまでに携わった主なプロジェクト。',
@@ -462,6 +526,35 @@ export const translations = {
 				projectType: 'プロジェクト種類を選択してください',
 				budget: 'ご予算を選択してください'
 			}
+		},
+		story: {
+			prevEp: "プロローグへ戻る",
+			nextEp: "次のエピソード",
+			nextEpSub: "一緒に描きましょう",
+			credits: "原作・作画",
+			letterHi: "Fachryさん、こんにちは。",
+			letterLine: ["", "です。", "をお願いしたいと考えています。", "のプロジェクトで、予算は", "くらいです。返信先は", "です。"],
+			letterMore: "ひとこと:",
+			letterSent: "封をして送りました。",
+			writeDirect: "直接メールでもどうぞ",
+			elsewhere: "ほかの場所",
+			tocChapters: "目次",
+			tocAlso: "そのほか",
+			backToStart: "最初のページへ",
+			prologue: 'プロローグ',
+			chapter: '第{n}話',
+			final: '最終話',
+			epilogue: 'エピローグ',
+			techniques: '三つの技',
+			toBeContinued: 'つづく…',
+			cutA: 'どんなシステムにも弱点はある。',
+			cutB: '彼はそれを見つけた。',
+			endA: '登りに終わりはない。',
+			endB: '次の章には、もう一人が必要だ。',
+			yourMove: '君の番だ。',
+			proA: "これは履歴書ではない。",
+			proB: "物語だ。それは山から始まる。",
+			letter: "手紙はすべて読む。"
 		},
 		footer: {
 			tagline: 'Designed & Built by Muhammad Fachry Noorchoolish Arif.',
@@ -541,6 +634,8 @@ export const translations = {
 			]
 		},
 		experience: {
+			seeMore: "عرض {n} أخرى",
+			seeLess: "عرض أقل",
 			badge: 'مسيرتي المهنية',
 			title: 'الخبرات المهنية',
 			subtitle: 'تسلسل زمني لمسيرتي المهنية والمشاريع الكبرى التي ساهمت فيها.',
@@ -616,6 +711,35 @@ export const translations = {
 				projectType: 'نوع المشروع مطلوب',
 				budget: 'الميزانية مطلوبة'
 			}
+		},
+		story: {
+			prevEp: "العودة إلى المقدمة",
+			nextEp: "الحلقة التالية",
+			nextEpSub: "لنكتبها معًا",
+			credits: "القصة والرسم",
+			letterHi: "مرحبًا فخري،",
+			letterLine: ["أنا", "، وأبحث عن", ". إنه مشروع", "، بميزانية تقارب", ". يمكنك الرد عليّ على", "."],
+			letterMore: "شيء آخر:",
+			letterSent: "خُتمت الرسالة وأُرسلت.",
+			writeDirect: "أو راسلني مباشرة",
+			elsewhere: "في أماكن أخرى",
+			tocChapters: "الفصول",
+			tocAlso: "المزيد",
+			backToStart: "العودة إلى الصفحة الأولى",
+			prologue: 'تمهيد',
+			chapter: 'الفصل {n}',
+			final: 'الفصل الأخير',
+			epilogue: 'خاتمة',
+			techniques: 'ثلاث تقنيات',
+			toBeContinued: 'يتبع...',
+			cutA: 'لكل نظام نقطة ضعف.',
+			cutB: 'وقد وجدها.',
+			endA: 'الصعود لا ينتهي أبدًا.',
+			endB: 'الفصل التالي يحتاج شخصًا آخر.',
+			yourMove: 'دورك الآن.',
+			proA: "هذه ليست سيرة ذاتية.",
+			proB: "إنها قصة، تبدأ على جبل.",
+			letter: "أقرأ كل رسالة."
 		},
 		footer: {
 			tagline: 'تصميم وتطوير محمد فخري نور خالص عارف.',
