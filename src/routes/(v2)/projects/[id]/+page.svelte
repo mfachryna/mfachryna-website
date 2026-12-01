@@ -10,6 +10,7 @@
 	import { localizeProject } from '$lib/i18n/content';
 	import { reveal } from '$lib/v2/motion';
 	import '$lib/v2/article.css';
+	import { coverFor, useCover, checkCover } from '$lib/v2/covers';
 
 	let { data } = $props();
 
@@ -53,9 +54,9 @@
 		</div>
 	</div>
 
-	{#if p.imageUrl}
+	{#if true}
 		<figure class="wrap shot" use:reveal data-reveal="cut">
-			<img src={p.imageUrl} alt={p.title} />
+			<img src={p.imageUrl || coverFor(p, false)} alt={p.title} onerror={(e) => useCover(e, coverFor(p, false))} onload={(e) => checkCover(e, coverFor(p, false))} />
 		</figure>
 	{/if}
 

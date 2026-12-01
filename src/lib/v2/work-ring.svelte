@@ -13,6 +13,7 @@
 	  lie flat in a grid instead.
 	*/
 	import type { ProjectWithTags } from '$lib/types/project';
+	import { coverFor, useCover, checkCover } from '$lib/v2/covers';
 
 	let { items, more = '' }: { items: ProjectWithTags[]; more?: string } = $props();
 
@@ -53,8 +54,8 @@
 						<!-- under the screenshot: the title's first letter in ink, which
 						     is all that shows if the screenshot is missing or broken -->
 						<span class="blank display" aria-hidden="true">{p.title.charAt(0)}</span>
-						{#if p.thumbnailUrl || p.imageUrl}
-							<img class="shot" src={p.thumbnailUrl || p.imageUrl} alt="" loading="lazy" onerror={(e) => (e.currentTarget as HTMLImageElement).remove()} />
+						{#if true}
+							<img class="shot" src={p.thumbnailUrl || p.imageUrl || coverFor(p)} alt="" loading="lazy" onerror={(e) => useCover(e, coverFor(p))} onload={(e) => checkCover(e, coverFor(p))} />
 						{/if}
 						<span class="tone"></span>
 						<div class="cap">
